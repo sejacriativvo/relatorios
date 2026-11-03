@@ -110,8 +110,10 @@ h2 { font-size: clamp(22px, 4vw, 28px); line-height: 1.15; letter-spacing: -0.01
 .us-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .stat { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 13px; color: var(--mu); margin-top: 8px; }
-.good { border-left: 4px solid var(--grn); }
-.warn { border-left: 4px solid #d97706; }
+.good .stat { color: var(--grn); }
+.good h3, .warn h3 { display: flex; align-items: center; gap: 8px; }
+.good h3::before, .warn h3::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--grn); flex: none; }
+.warn h3::before { background: #d97706; }
 .us-grid h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 .us-grid p { font-size: 15px; color: #4b5563; }
 
@@ -170,10 +172,9 @@ footer .logo { font-family: 'AVEstiana', 'Montserrat', sans-serif; font-weight: 
 <main class="wrap">
 
   <div class="hero">
-    <div class="eyebrow">Preparado para o Ítalo</div>
     <h1>O que os concorrentes estão fazendo no Instagram e no anúncio</h1>
     <p class="lede">Seis lojas da região, os últimos 30 dias de cada perfil e tudo o que está rodando hoje na Biblioteca de Anúncios da Meta. No fim, o que a gente faz com isso em novembro e dezembro.</p>
-    <p class="meta">Perfis: @_premier_autos · @pinguimmotors · @carroeciaibitinga · @furlanveiculos · @belavista_veiculos · @skina_veiculos_</p>
+    <p class="meta">Preparado para o Ítalo. Perfis: @_premier_autos · @pinguimmotors · @carroeciaibitinga · @furlanveiculos · @belavista_veiculos · @skina_veiculos_</p>
   </div>
 
   <section>
