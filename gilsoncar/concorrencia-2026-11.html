@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concorrência · GilsonCar Veículos</title>
+<link rel="icon" type="image/png" href="assets/FAVICON RELATÓRIO.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'AVEstiana'; src: url('assets/AVEstiana-Black.otf') format('opentype'); font-weight: 900; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #CC0000;
+  --red-soft: #fdecec;
+  --tx: #111827;
+  --mu: #6b7280;
+  --lt: #9ca3af;
+  --line: #e5e7eb;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --grn: #15803d;
+  --grn-soft: #e8f5ec;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* Topo */
+.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+.top img { height: 34px; width: auto; display: block; }
+.top .tag { font-size: 12px; font-weight: 600; color: var(--mu); letter-spacing: 0.02em; text-align: right; }
+
+/* Capa */
+.hero { padding: 56px 0 40px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 800; margin: 12px 0 16px; max-width: 18ch; }
+.lede { font-size: 18px; color: #374151; max-width: 60ch; }
+.meta { margin-top: 20px; font-size: 13px; color: var(--mu); }
+
+section { padding: 40px 0; }
+h2 { font-size: clamp(22px, 4vw, 28px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 800; margin-bottom: 8px; }
+.sub { color: var(--mu); margin-bottom: 24px; max-width: 62ch; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+
+/* Resposta curta */
+.answers { display: grid; gap: 12px; }
+.answer { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+.answer .n { width: 40px; height: 40px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 17px; }
+.answer h3 { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; letter-spacing: -0.005em; }
+.answer p { color: #4b5563; font-size: 15px; }
+
+/* Barras */
+.bars { display: grid; gap: 14px; }
+.bar { display: grid; grid-template-columns: 150px 1fr 64px; gap: 12px; align-items: center; font-size: 14px; }
+.bar .who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .track, .bar .fill { display: block; }
+.bar .track { height: 12px; background: #eef0f3; border-radius: 99px; overflow: hidden; }
+.bar .fill { height: 100%; width: var(--w); background: #c4c9d1; border-radius: 99px; transform-origin: left; animation: grow 700ms var(--ease-out) both; }
+.bar.us .fill { background: var(--red); }
+.bar.us .who { color: var(--red); }
+.bar .val { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes grow { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
+.chart-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.chart-note { font-size: 13px; color: var(--mu); margin-bottom: 18px; }
+.charts { display: grid; gap: 16px; }
+
+/* Tabela */
+.table { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: 1.6fr 0.8fr 0.9fr 0.9fr 0.9fr 0.9fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; font-size: 14px; }
+.row:last-child { border-bottom: 0; }
+.row.head { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lt); padding-top: 0; }
+.row .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.row .name strong { display: block; font-weight: 700; }
+.row .name span { font-size: 12px; color: var(--mu); }
+.row.us { background: var(--red-soft); margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+.row.us .name strong { color: var(--red); }
+.zero { color: var(--lt); }
+
+/* Concorrentes */
+.rivals { display: grid; gap: 16px; }
+.rival { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.rival.with-img { grid-template-columns: 180px 1fr; }
+.rival img { width: 100%; border-radius: 12px; display: block; aspect-ratio: 9/16; object-fit: cover; background: #eee; }
+.rival h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.rival .handle { font-size: 13px; color: var(--mu); margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #f1f2f4; color: #374151; }
+.chip.red { background: var(--red-soft); color: var(--red); }
+.rival ul { list-style: none; display: grid; gap: 8px; }
+.rival li { position: relative; padding-left: 18px; font-size: 15px; color: #374151; }
+.rival li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--red); }
+.rival .lesson { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--tx); background: #f7f7f8; border-radius: 10px; padding: 12px 14px; }
+.small-rivals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Nós */
+.us-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 13px; color: var(--mu); margin-top: 8px; }
+.good { border-left: 4px solid var(--grn); }
+.warn { border-left: 4px solid #d97706; }
+.us-grid h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.us-grid p { font-size: 15px; color: #4b5563; }
+
+/* Plano */
+.plan { display: grid; gap: 12px; counter-reset: p; }
+.step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; }
+.step::before { counter-increment: p; content: counter(p); width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--red); color: var(--red); font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+.step h3 { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.005em; }
+.step p { font-size: 15px; color: #4b5563; }
+.step p + p { margin-top: 6px; }
+.step .why { font-size: 13px; color: var(--mu); margin-top: 8px; }
+
+.method { font-size: 13px; color: var(--mu); }
+.method p + p { margin-top: 8px; }
+
+footer { padding: 40px 0 56px; text-align: center; font-size: 13px; color: var(--mu); }
+footer .logo { font-family: 'AVEstiana', 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -0.03em; color: var(--tx); display: block; margin-bottom: 4px; }
+
+@media (max-width: 720px) {
+  .hero { padding: 40px 0 24px; }
+  section { padding: 28px 0; }
+  .card { padding: 20px; }
+  .bar { grid-template-columns: 110px 1fr 52px; gap: 10px; font-size: 13px; }
+  .row.head { display: none; }
+  .row { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .row .name { grid-column: 1 / -1; margin-bottom: 4px; }
+  .row .num { text-align: left; font-weight: 500; }
+  .row .num::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; color: var(--lt); text-transform: uppercase; letter-spacing: 0.05em; }
+  .row.us { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+  .rival.with-img { grid-template-columns: 1fr; }
+  .rival img { max-width: 220px; }
+  .small-rivals, .us-grid { grid-template-columns: 1fr; }
+  .top img { height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar .fill { animation: none; }
+}
+
+@media print {
+  body { background: #fff; }
+  .card { break-inside: avoid; }
+  .bar .fill { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/LOGO GILSONCAR.png" alt="GilsonCar Veículos">
+    <div class="tag">Análise de concorrência<br>04/10 a 03/11/2026</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Preparado para o Ítalo</div>
+    <h1>O que os concorrentes estão fazendo no Instagram e no anúncio</h1>
+    <p class="lede">Seis lojas da região, os últimos 30 dias de cada perfil e tudo o que está rodando hoje na Biblioteca de Anúncios da Meta. No fim, o que a gente faz com isso em novembro e dezembro.</p>
+    <p class="meta">Perfis: @_premier_autos · @pinguimmotors · @carroeciaibitinga · @furlanveiculos · @belavista_veiculos · @skina_veiculos_</p>
+  </div>
+
+  <section>
+    <h2>A resposta curta</h2>
+    <p class="sub">Três coisas que os números mostram.</p>
+    <div class="card answers">
+      <div class="answer">
+        <div class="n">1</div>
+        <div>
+          <h3>A Premier posta mais, mas aparece menos que a GilsonCar</h3>
+          <p>Foram 176 vídeos em 30 dias, quase 6 por dia, e nenhum anúncio. Só que cada vídeo dela tem em média 535 visualizações. Os da GilsonCar têm 1.443, quase três vezes mais. Se ela está vendendo bem, a venda não está vindo do Instagram.</p>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="n">2</div>
+        <div>
+          <h3>A GilsonCar já é a segunda que mais posta na região</h3>
+          <p>Somando Ibitinga e Borborema foram 152 posts no período (os posts feitos em parceria entre as duas lojas contam uma vez só). O que a Premier faz diferente não é a quantidade, é o formato: um vídeo simples pra cada carro do pátio.</p>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="n">3</div>
+        <div>
+          <h3>Só três lojas estão anunciando, e a GilsonCar é a que mais anuncia</h3>
+          <p>Hoje estão no ar 19 anúncios da GilsonCar, 15 do Pinguim e 3 da Furlan. Premier, Carro &amp; Cia, Bela Vista e Skina não têm nenhum anúncio ativo. O Pinguim é quem está acelerando: subiu os 15 nos últimos 6 dias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quanto cada um posta e quanto aparece</h2>
+    <p class="sub">Posts publicados de 04/10 a 03/11 e visualização típica de um Reel de cada perfil.</p>
+    <div class="charts">
+      <div class="card">
+        <div class="chart-title">Posts em 30 dias</div>
+        <div class="chart-note">Feed e Reels. Stories não entram.</div>
+        <div class="bars">
+          <div class="bar"><span class="who">Premier</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val">176</span></div>
+          <div class="bar us"><span class="who">GilsonCar</span><span class="track"><span class="fill" style="--w:86.4%"></span></span><span class="val">152</span></div>
+          <div class="bar"><span class="who">Carro &amp; Cia</span><span class="track"><span class="fill" style="--w:60.8%"></span></span><span class="val">107</span></div>
+          <div class="bar"><span class="who">Pinguim</span><span class="track"><span class="fill" style="--w:35.8%"></span></span><span class="val">63</span></div>
+          <div class="bar"><span class="who">Furlan</span><span class="track"><span class="fill" style="--w:34.1%"></span></span><span class="val">60</span></div>
+          <div class="bar"><span class="who">Bela Vista</span><span class="track"><span class="fill" style="--w:13.6%"></span></span><span class="val">24</span></div>
+          <div class="bar"><span class="who">Skina</span><span class="track"><span class="fill" style="--w:0%"></span></span><span class="val">0</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Visualizações de um Reel típico</div>
+        <div class="chart-note">Mediana: metade dos vídeos ficou acima desse número, metade abaixo. Assim um viral isolado não engana a média.</div>
+        <div class="bars">
+          <div class="bar"><span class="who">Pinguim</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val">2.104</span></div>
+          <div class="bar us"><span class="who">GilsonCar</span><span class="track"><span class="fill" style="--w:68.6%"></span></span><span class="val">1.443</span></div>
+          <div class="bar"><span class="who">Furlan</span><span class="track"><span class="fill" style="--w:53.5%"></span></span><span class="val">1.126</span></div>
+          <div class="bar"><span class="who">Carro &amp; Cia</span><span class="track"><span class="fill" style="--w:37.8%"></span></span><span class="val">796</span></div>
+          <div class="bar"><span class="who">Premier</span><span class="track"><span class="fill" style="--w:25.4%"></span></span><span class="val">535</span></div>
+          <div class="bar"><span class="who">Bela Vista</span><span class="track"><span class="fill" style="--w:13.8%"></span></span><span class="val">290</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O quadro inteiro</h2>
+    <p class="sub">Os mesmos 30 dias, lado a lado.</p>
+    <div class="card table">
+      <div class="row head"><span>Perfil</span><span class="num">Seguidores</span><span class="num">Posts</span><span class="num">Por dia</span><span class="num">Curtidas/post</span><span class="num">Anúncios hoje</span></div>
+      <div class="row us"><span class="name"><strong>GilsonCar</strong><span>Ibitinga + Borborema</span></span><span class="num" data-l="Seguidores">14.928</span><span class="num" data-l="Posts">152</span><span class="num" data-l="Por dia">5,1</span><span class="num" data-l="Curtidas/post">15</span><span class="num" data-l="Anúncios hoje">19</span></div>
+      <div class="row"><span class="name"><strong>Premier Autos</strong><span>@_premier_autos</span></span><span class="num" data-l="Seguidores">4.060</span><span class="num" data-l="Posts">176</span><span class="num" data-l="Por dia">5,9</span><span class="num" data-l="Curtidas/post">7</span><span class="num zero" data-l="Anúncios hoje">0</span></div>
+      <div class="row"><span class="name"><strong>Pinguim Motors</strong><span>Itápolis</span></span><span class="num" data-l="Seguidores">23.974</span><span class="num" data-l="Posts">63</span><span class="num" data-l="Por dia">2,1</span><span class="num" data-l="Curtidas/post">61</span><span class="num" data-l="Anúncios hoje">15</span></div>
+      <div class="row"><span class="name"><strong>Carro &amp; Cia</strong><span>Ibitinga</span></span><span class="num" data-l="Seguidores">2.868</span><span class="num" data-l="Posts">107</span><span class="num" data-l="Por dia">3,6</span><span class="num" data-l="Curtidas/post">10</span><span class="num zero" data-l="Anúncios hoje">0</span></div>
+      <div class="row"><span class="name"><strong>Furlan Veículos</strong><span>Itápolis</span></span><span class="num" data-l="Seguidores">10.033</span><span class="num" data-l="Posts">60</span><span class="num" data-l="Por dia">2,0</span><span class="num" data-l="Curtidas/post">11</span><span class="num" data-l="Anúncios hoje">3</span></div>
+      <div class="row"><span class="name"><strong>Bela Vista Veículos</strong><span>Ibitinga</span></span><span class="num" data-l="Seguidores">2.424</span><span class="num" data-l="Posts">24</span><span class="num" data-l="Por dia">0,8</span><span class="num" data-l="Curtidas/post">6</span><span class="num zero" data-l="Anúncios hoje">0</span></div>
+      <div class="row"><span class="name"><strong>Skina Veículos</strong><span>sem post desde 10/09</span></span><span class="num" data-l="Seguidores">1.598</span><span class="num zero" data-l="Posts">0</span><span class="num zero" data-l="Por dia">0</span><span class="num zero" data-l="Curtidas/post">–</span><span class="num zero" data-l="Anúncios hoje">0</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que cada um faz de diferente</h2>
+    <p class="sub">O que vale olhar em cada concorrente, e o que dá pra aproveitar sem copiar.</p>
+    <div class="rivals">
+
+      <article class="card rival with-img">
+        <img src="assets/concorrencia/premier.jpg" alt="Reel da Premier: o dono aparece num quadro no canto enquanto a câmera mostra o carro no pátio" loading="lazy">
+        <div>
+          <h3>Premier Autos</h3>
+          <div class="handle">@_premier_autos</div>
+          <div class="chips"><span class="chip red">176 vídeos em 30 dias</span><span class="chip">0 anúncio</span><span class="chip">pico de 18 num dia</span></div>
+          <ul>
+            <li>Um vídeo pra cada carro. O dono aparece num quadrinho no canto falando, enquanto a câmera anda pelo pátio até o carro. Nome e ano escritos na tela.</li>
+            <li>Grava em lote: na manhã de 02/11 saíram 4 vídeos em 40 minutos. É assim que chega a quase 6 por dia sem equipe de vídeo.</li>
+            <li>Não escreve legenda nem preço. Recebe pouca curtida (7 por post) e pouca visualização.</li>
+          </ul>
+          <p class="lesson">O que aproveitar: o estoque inteiro aparece em vídeo, todo dia. Quem procura um carro específico acha. O formato é barato de fazer e dá pra fazer melhor, com preço e chamada pro WhatsApp.</p>
+        </div>
+      </article>
+
+      <article class="card rival with-img">
+        <img src="assets/concorrencia/pinguim.jpg" alt="Anúncio do Pinguim: Ford Ranger fotografada no pátio, com a logo da loja" loading="lazy">
+        <div>
+          <h3>Pinguim Motors</h3>
+          <div class="handle">@pinguimmotors · Itápolis</div>
+          <div class="chips"><span class="chip red">15 anúncios no ar</span><span class="chip">2.104 views por Reel</span><span class="chip">24 mil seguidores</span></div>
+          <ul>
+            <li>Os 15 anúncios são vídeo, um por carro, com botão direto pro WhatsApp. Foram todos ao ar nos últimos 6 dias: eles trocam o lote inteiro.</li>
+            <li>Ficha técnica completa e preço na legenda em 53 dos 63 posts.</li>
+            <li>Promoção com gancho que se entende na hora: "2 tanques cheios + transferência grátis".</li>
+            <li>Um Reel de humor com um Gol quadrado bateu 57 mil visualizações, o maior número da região no mês.</li>
+          </ul>
+          <p class="lesson">O que aproveitar: anúncio por carro, renovado toda semana, e oferta concreta em vez de "preço baixo".</p>
+        </div>
+      </article>
+
+      <article class="card rival with-img">
+        <img src="assets/concorrencia/carroecia.jpg" alt="Reel da Carro e Cia: entrega de carro com a família da cliente e urso de pelúcia" loading="lazy">
+        <div>
+          <h3>Carro &amp; Cia</h3>
+          <div class="handle">@carroeciaibitinga · Ibitinga</div>
+          <div class="chips"><span class="chip red">os 3 posts mais vistos são entregas</span><span class="chip">107 posts</span><span class="chip">0 anúncio</span></div>
+          <ul>
+            <li>O melhor conteúdo deles é a entrega: família inteira, laço vermelho no carro, urso de pelúcia, o cliente falando. Essas entregas tiveram 5,9 mil, 4,2 mil e 2,9 mil visualizações.</li>
+            <li>Rodaram a "Operação Fecha Mês" no fim de outubro, com post todo dia.</li>
+          </ul>
+          <p class="lesson">O que aproveitar: o cliente falando na hora da chave. É a prova social que mais segura gente no vídeo.</p>
+        </div>
+      </article>
+
+      <div class="small-rivals">
+        <article class="card rival">
+          <div>
+            <h3>Furlan Veículos</h3>
+            <div class="handle">@furlanveiculos · Itápolis</div>
+            <div class="chips"><span class="chip">3 anúncios</span><span class="chip">52 carrosséis</span></div>
+            <ul>
+              <li>Carrossel com preço quase sempre. Fez só 8 Reels, que foram de 700 a 2,6 mil visualizações cada. O formato que mais rende pra eles é o que eles menos usam.</li>
+              <li>Um dos anúncios é de catálogo: o Meta monta sozinho o anúncio de cada carro a partir do estoque do site.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card rival">
+          <div>
+            <h3>Bela Vista e Skina</h3>
+            <div class="handle">@belavista_veiculos · @skina_veiculos_</div>
+            <div class="chips"><span class="chip">0 anúncio</span></div>
+            <ul>
+              <li>A Bela Vista posta foto, menos de uma por dia, com pouca visualização.</li>
+              <li>A Skina não posta desde 10/09.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Onde a GilsonCar está</h2>
+    <p class="sub">O que já está na frente e o que pede ajuste.</p>
+    <div class="us-grid">
+      <div class="card good">
+        <div class="stat">1.443</div>
+        <div class="stat-label">visualizações por Reel, segunda maior da região</div>
+      </div>
+      <div class="card good">
+        <div class="stat">12 mil</div>
+        <div class="stat-label">visualizações do "Maior baixa de preços da história de Ibitinga", o post mais visto da GilsonCar no mês</div>
+      </div>
+      <div class="card good">
+        <h3>Venda vira conteúdo</h3>
+        <p>Foram 35 posts de carro vendido nas duas lojas, quase o triplo da Carro &amp; Cia (12). Mas só 9 são vídeo: o resto é foto, e é no vídeo que a entrega rende.</p>
+      </div>
+      <div class="card warn">
+        <h3>Anúncios antigos no ar</h3>
+        <p>Dos 14 anúncios de Ibitinga, 4 estão no ar há mais de 80 dias (o mais antigo, há 162). O Pinguim troca tudo a cada semana.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O plano pra novembro e dezembro</h2>
+    <p class="sub">São os dois melhores meses do ano, e a Black Friday cai em 27/11.</p>
+    <div class="card plan">
+      <div class="step">
+        <div>
+          <h3>Vídeo caseiro de cada carro que entra, no mesmo dia</h3>
+          <p>De 30 a 60 segundos, gravado no celular: alguém da loja de pé no pátio apresenta o carro, com nome, ano e preço na tela. É o formato da Premier com o que falta nela, que é o preço e a chamada pro WhatsApp.</p>
+          <p>Esses vídeos viram anúncio de teste, um por carro e com pouca verba, como o Pinguim faz. O que trouxer conversa barata fica no ar, o resto sai.</p>
+          <p class="why">Foi o que a gente combinou na call: quantidade de vídeo caseiro pra testar, e o vídeo profissional segue cuidando da imagem da loja.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Trocar os anúncios mais antigos</h3>
+          <p>Os 4 que passaram de 80 dias saem e entram os vídeos novos do item 1. A partir daí, lote novo toda semana.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Entrega com o cliente falando</h3>
+          <p>A GilsonCar já posta a venda, mas quase sempre em foto. A troca é gravar a entrega e pedir 10 segundos do cliente na hora da chave: o que ele comprou e por que comprou ali. A Carro &amp; Cia faz toda entrega em vídeo, e são os vídeos mais vistos dela.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Anúncio de catálogo puxando o estoque do site</h3>
+          <p>O site da GilsonCar já tem o estoque com foto e preço. Ligado ao Meta, ele mostra pra cada pessoa o carro que ela olhou, sem montar arte por carro. A Furlan já usa.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Black Friday com uma oferta que se entende em 2 segundos</h3>
+          <p>Em vez de só "preço baixo", algo concreto como transferência por conta da loja ou tanque cheio na entrega. A oferta é decisão da loja. A gente monta a campanha em cima do que vocês escolherem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como os números foram levantados</h2>
+    <div class="card method">
+      <p>Instagram: todos os posts de feed e Reels publicados de 04/10 a 03/11/2026, contados direto dos perfis públicos. Visualização e curtida são as que o próprio Instagram mostra. Stories não entram, porque somem em 24 horas.</p>
+      <p>Anúncios: Biblioteca de Anúncios da Meta, consultada em 03/11/2026, só anúncios ativos no Brasil. Da Carro &amp; Cia e da Skina não encontramos página com anúncio ativo.</p>
+      <p>GilsonCar: soma das lojas de Ibitinga e Borborema. Os 82 posts publicados em parceria nas duas contas contam uma vez só.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="logo">criativvo</span>
+  Relatório preparado pela Criativvo · 03/11/2026
+</footer>
+
+</body>
+</html>
