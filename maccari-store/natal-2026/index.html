@@ -7,7 +7,7 @@
 <title>Natal da Maccari: aprovação dos posts</title>
 <meta property="og:title" content="Natal da Maccari: os posts de dezembro">
 <meta property="og:description" content="10 posts prontos pra você aprovar. Arrasta, lê a legenda e marca.">
-<meta property="og:image" content="https://sejacriativvo.github.io/relatorios/maccari-store/natal-2026/img/capa.jpg">
+<meta property="og:image" content="https://sejacriativvo.github.io/relatorios/maccari-store/natal-2026/img/iphone-01-151948b9.jpg">
 <meta property="og:url" content="https://sejacriativvo.github.io/relatorios/maccari-store/natal-2026/">
 <meta name="theme-color" content="#8DC8CA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,11 +123,55 @@
   .enviar:active { transform: scale(0.97); }
   .enviar svg { width: 19px; height: 19px; }
 
+  .miniaturas { display: none; }
+  .so-pc { display: none; }
+  @media (hover: hover) and (pointer: fine) { .so-pc { display: inline; } .so-cel { display: none; } }
+
   @media (min-width: 700px) {
     .carrossel { margin-inline: 0; }
     .trilho { padding-inline: 0; scroll-padding-inline: 0; }
     .contador { right: 12px; }
     .seta.ant { left: 10px; } .seta.prox { right: 10px; }
+  }
+
+  /* computador (30/11, Matheus: "o layout não tá pensado pro desktop"): foto grande à esquerda com as miniaturas
+     embaixo pra clicar, texto e aprovação à direita. Nada de arrastar */
+  @media (min-width: 900px) {
+    .wrap { max-width: 1140px; padding-inline: 40px; }
+    .topo .wrap { padding-block: 36px 48px; }
+    .topo svg { height: 36px; }
+    .kicker { margin-top: 40px; font-size: 14px; }
+    h1 { font-size: 56px; max-width: 760px; }
+    .topo p { font-size: 18px; max-width: 700px; }
+    .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; max-width: 980px; }
+    .passos li { font-size: 15.5px; }
+    .peca { display: grid; grid-template-columns: clamp(320px, calc((100vh - 130px) * .69), 460px) minmax(0, 1fr); grid-template-areas: "midia cab" "midia resto";
+            grid-template-rows: auto 1fr; column-gap: 56px; padding-block: 56px; }
+    .cab { grid-area: cab; } .resto { grid-area: resto; max-width: 560px; }
+    .midia { grid-area: midia; position: sticky; top: 24px; align-self: start; }
+    .cab .quando { margin-top: 4px; }
+    h2 { font-size: 32px; margin-top: 14px; }
+    .meta { font-size: 15.5px; margin-bottom: 8px; }
+    .carrossel.varios .trilho figure { flex-basis: 100%; }
+    .trilho { gap: 0; }
+    /* a seta fica na borda de fora da foto, pra não cobrir o texto do slide */
+    .seta.ant { left: -22px; } .seta.prox { right: -22px; }
+    .pontos, .dica { display: none; }
+    .miniaturas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .miniaturas button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; cursor: pointer;
+                         background: #EEF1F1; outline: 2px solid transparent; outline-offset: 2px; opacity: .62;
+                         transition: opacity 160ms ease, outline-color 160ms ease, transform 140ms var(--ease); }
+    .miniaturas button:hover { opacity: 1; }
+    .miniaturas button:active { transform: scale(0.96); }
+    .miniaturas button.on { opacity: 1; outline-color: var(--tinta); }
+    .miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+    .aviso { margin-top: 0; margin-bottom: 16px; }
+    details { margin-top: 18px; }
+    .legenda { font-size: 15.5px; }
+    .decide { max-width: 440px; }
+    .perguntas { max-width: 1140px; }
+    .perguntas ol, .perguntas textarea { max-width: 760px; }
+    .barra { padding-inline: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -167,7 +211,7 @@
     <h1>Os posts de dezembro, pra você <mark>aprovar.</mark></h1>
     <p>O Grinch odeia o Natal, descobre a Maccari, fica vaidoso e disputa as compras com o Papai Noel, que também faz as dele aqui. São 10 posts prontos, na ordem em que vão sair.</p>
     <ol class="passos">
-      <li><b>1</b><span>Arrasta cada post pro lado pra ver todas as fotos</span></li>
+      <li><b>1</b><span><span class="so-cel">Arrasta cada post pro lado pra ver todas as fotos</span><span class="so-pc">Clica nas setas ou nas miniaturas pra ver todas as fotos</span></span></li>
       <li><b>2</b><span>Abre a legenda e marca <strong>Aprovado</strong> ou <strong>Quero ajuste</strong></span></li>
       <li><b>3</b><span>No fim, o botão verde manda tudo pra gente no WhatsApp</span></li>
     </ol>
@@ -195,21 +239,26 @@
 </div>
 
 <script>
-const PECAS = [{"id": "grinch", "dia": "ter 01/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch na Maccari", "produto": "Escova alisadora Xiaomi", "imgs": ["img/grinch-01.jpg", "img/grinch-02.jpg", "img/grinch-03.jpg", "img/grinch-04.jpg", "img/grinch-05.jpg", "img/grinch-06.jpg"], "legenda": "Hoje entrou um cliente diferente aqui na Maccari. 💚😳\n\nO Grinch, aquele que odeia o Natal, chegou com o pelo igual vassoura velha pedindo socorro. A gente mostrou a escova alisadora Xiaomi sem fio, que alisa e modela em qualquer lugar, sem tomada. Ele testou ali mesmo e saiu outro Grinch. Arrasta pra ver o antes e o depois. 👉\n\nE aí, ficou bonito ou continua o mesmo Grinch de sempre? Comenta. 👇\n\n👉 Marca aqui alguém que também precisa dessa escova (com carinho). 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #Natal #Ibitinga #Xiaomi", "aviso": null}, {"id": "hidratante", "dia": "qua 02/12", "hora": "19h", "formato": "Post", "titulo": "O Grinch apresenta: hidratante", "produto": "Victoria's Secret Bare Vanilla", "imgs": ["img/hidratante-01.jpg"], "legenda": "O Grinch é conhecido pelo pior mau humor do Natal. 🎄🙄 Mas ressecado? Jamais. 💅💚\n\nO segredo dele é o hidratante Victoria's Secret Bare Vanilla: textura cremosa, absorve rápido e deixa um cheirinho de baunilha que dura o dia todo. Até o Grinch amoleceu. 🍦\n\n👉 Marca aqui quem vai te dar esse presente de Natal. Fica a dica. 😉🎁\n\nOriginal e com nota fiscal, aqui na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #VictoriasSecret #BareVanilla #Natal #Ibitinga", "aviso": null}, {"id": "cameras", "dia": "qui 03/12", "hora": "19h", "formato": "Carrossel", "titulo": "As câmeras da Maccari pegaram o Noel", "produto": "A sacola da loja", "imgs": ["img/cameras-01.jpg", "img/cameras-02.jpg", "img/cameras-03.jpg", "img/cameras-04.jpg", "img/cameras-05.jpg", "img/cameras-06.jpg"], "legenda": "As câmeras da Maccari pegaram alguém na loja de madrugada. 🎥🎅\n\nBota preta, luva branca, gorro vermelho e uma sacola da Maccari saindo pela porta às 03:19. Não tem como negar: o Papai Noel fez as compras de Natal dele aqui. 🛍️\n\nE a partir de amanhã a gente começa a soltar os spoilers do que ele levou. Ativa o sininho pra não perder. 🔔\n\n👉 Marca aqui quem você acha que vai ganhar presente do Noel esse ano.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "testou", "dia": "sáb 05/12", "hora": "11h", "formato": "Carrossel", "titulo": "O Noel testou", "produto": "AirPods Pro 3, iPhone, Apple Watch SE 3 e JBL Boombox 3", "imgs": ["img/testou-01.jpg", "img/testou-02.jpg", "img/testou-03.jpg", "img/testou-04.jpg", "img/testou-05.jpg", "img/testou-06.jpg"], "legenda": "Antes de entregar qualquer presente, o Papai Noel testa. É regra do Polo Norte. 🎅🔍\n\nEle passou pela Maccari e aprovou um por um:\n🎧 AirPods Pro 3: nem ouviu as renas\n📱 iPhone 18 Pro Max: a Mamãe Noel amou a selfie\n⌚ Apple Watch SE 3: 2 bilhões de passos numa noite\n🔊 JBL Boombox 3: os duendes não param de dançar\n\nQual desses você quer que ele deixe embaixo da tua árvore? Comenta. 👇\n\n👉 Marca aqui quem vai te dar um desses de Natal. É a dica mais clara que existe. 😉\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "iphone", "dia": "dom 06/12", "hora": "11h", "formato": "Post", "titulo": "O Grinch apresenta: iPhone", "produto": "iPhone 18 Pro Max", "imgs": ["img/iphone-01.jpg"], "legenda": "O Grinch é famoso por odiar o Natal. 🎄🙄 As luzes, a música, a ceia, o amigo secreto... ele odeia tudo.\n\nMas até ele, se ganhasse um iPhone 18 Pro Max de presente, aceitaria na hora. 📱💚\nE aí, o Grinch é bobinho ou ele tá certo?\n\n👉 Marca aqui quem vai te dar esse presente de Natal. É a dica mais clara que você pode dar. 😉🎁\n\nO iPhone 18 Pro Max tem aqui na Maccari, original e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #iPhone18ProMax #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "amigo", "dia": "qui 10/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch tirou o Noel no amigo secreto", "produto": "Um presente por faixa de valor", "imgs": ["img/amigo-01.jpg", "img/amigo-02.jpg", "img/amigo-03.jpg", "img/amigo-04.jpg", "img/amigo-05.jpg", "img/amigo-06.jpg"], "legenda": "O Grinch tirou o Papai Noel no amigo secreto. 😬🎁\n\nLogo ele, que odeia o Natal, vai ter que dar presente pro dono do Natal. Pra ajudar, separamos uma opção pra cada bolso: do amigo secreto da firma até quem acabou de receber o 13º.\n\n1️⃣ Hidratante Victoria's Secret Bare Vanilla\n2️⃣ Caixa de som JBL Go 4\n3️⃣ AirPods Pro 3\n4️⃣ iPhone 18 Pro Max\n\nE aí, qual ele deve dar? Comenta o número. 👇\n\n👉 Marca aqui quem tirou você no amigo secreto. Fica a dica do que você quer ganhar. 😉\n\nOs quatro estão na Maccari, originais e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #AmigoSecreto #Natal #Ibitinga #PresenteDeNatal", "aviso": "As faixas de valor usam o preço que está no site hoje. Se a tabela de dezembro mudar, a gente ajusta antes de postar."}, {"id": "lista", "dia": "ter 15/12", "hora": "19h", "formato": "Carrossel", "titulo": "A lista do Noel", "produto": "iPhone, AirPods, Light Blue e JBL", "imgs": ["img/lista-01.jpg", "img/lista-02.jpg", "img/lista-03.jpg", "img/lista-04.jpg", "img/lista-05.jpg", "img/lista-06.jpg"], "legenda": "Chegaram as cartinhas de Ibitinga pro Papai Noel. 💌🎅\n\nEle deixou a gente espiar algumas (são cartinhas de brincadeira, mas a gente sabe que tem muita gente pensando igual 😂):\n📱 o Pedro quer um iPhone pra parar de usar o da mãe\n🎧 a Cláudia quer um fone com cancelamento de ruído porque o marido ronca\n🌸 a Juliana quer um perfume que faça a sogra perguntar qual é\n🔊 o Marcão só quer uma caixa de som mais alta que a do vizinho\n\nAgora é a tua vez: escreve a tua cartinha aqui nos comentários. O Noel lê todas. 👇\n\n👉 Marca aqui quem precisa ler a tua cartinha. 😉\n\nTudo que tem nessa lista, tem na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "time", "dia": "qui 17/12", "hora": "19h", "formato": "Carrossel", "titulo": "Time Noel ou Time Grinch?", "produto": "Dois produtos por foto, um de cada lado", "imgs": ["img/time-01.jpg", "img/time-02.jpg", "img/time-03.jpg", "img/time-04.jpg", "img/time-05.jpg", "img/time-06.jpg"], "legenda": "O Papai Noel e o Grinch fizeram as compras de Natal na Maccari. Só que cada um do seu jeito. 🎅💚\n\nO Noel foi de clássico: iPhone 18 Pro Max, AirPods Pro 3, Light Blue e uma JBL Go 4 que cabe no saco de presentes.\nO Grinch, que odeia o Natal, foi de Redmi 15C, headset pra NÃO ouvir música de Natal, Lattafa Asad Zanzibar e uma JBL Boombox 3 pra estragar a ceia do vizinho. 😂\n\nE você, é Time Noel ou Time Grinch? Comenta. 👇\n\n👉 Marca aqui o amigo que é Time Grinch e não admite.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #PapaiNoel #Natal #Ibitinga", "aviso": null}, {"id": "atrasado", "dia": "ter 22/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Noel está atrasado", "produto": "Pra quem deixou o presente pra última hora", "imgs": ["img/atrasado-01.jpg", "img/atrasado-02.jpg", "img/atrasado-03.jpg", "img/atrasado-04.jpg", "img/atrasado-05.jpg"], "legenda": "Notícia urgente do Polo Norte: o Papai Noel está atrasado. 🚨🎅\n\nA rena pediu folga e são 2 bilhões de casas pra um Noel só. Do jeito que vai, o presente chega lá pra março.\n\nMas calma: na Maccari não tem atraso. Você escolhe, paga e já sai com o presente na mão. 🎁\n\n👉 Marca aqui quem sempre deixa o presente pra última hora. Esse post é pra você. 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "promessas", "dia": "seg 28/12", "hora": "19h", "formato": "Carrossel", "titulo": "As promessas de ano novo do Grinch", "produto": "Escova, headset, perfume e celular", "imgs": ["img/promessas-01.jpg", "img/promessas-02.jpg", "img/promessas-03.jpg", "img/promessas-04.jpg", "img/promessas-05.jpg", "img/promessas-06.jpg"], "legenda": "O Grinch fez as promessas de ano novo dele. E, pela primeira vez, parece que ele vai cumprir. 📝💚\n\n1. Ficar lindo o ano inteiro (escova alisadora Xiaomi)\n2. Parar de ouvir música chata (headset Redragon H541)\n3. Cheirar bem até de mau humor (Lattafa Asad Zanzibar)\n4. Responder as mensagens da mãe (Redmi 15C)\n\nE a tua promessa pra 2027, qual é? Comenta. 👇\n\n👉 Marca aqui quem prometeu a mesma coisa no ano passado e não cumpriu. 😂\n\nO que depender de presente, a Maccari ajuda a cumprir. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #AnoNovo #Ibitinga #Promessas2027", "aviso": "Se a loja estiver fechada nessa semana, a chamada do último slide passa a mandar pro site."}];
+const PECAS = [{"id": "grinch", "dia": "ter 01/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch na Maccari", "produto": "Escova alisadora Xiaomi", "imgs": ["img/grinch-01-bdad4862.jpg", "img/grinch-02-e1deb890.jpg", "img/grinch-03-2f9bc33f.jpg", "img/grinch-04-277bbaef.jpg", "img/grinch-05-c9f4572d.jpg", "img/grinch-06-b6c677ac.jpg"], "legenda": "Hoje entrou um cliente diferente aqui na Maccari. 💚😳\n\nO Grinch, aquele que odeia o Natal, chegou com o pelo igual vassoura velha pedindo socorro. A gente mostrou a escova alisadora Xiaomi sem fio, que alisa e modela em qualquer lugar, sem tomada. Ele testou ali mesmo e saiu outro Grinch. Arrasta pra ver o antes e o depois. 👉\n\nE aí, ficou bonito ou continua o mesmo Grinch de sempre? Comenta. 👇\n\n👉 Marca aqui alguém que também precisa dessa escova (com carinho). 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #Natal #Ibitinga #Xiaomi", "aviso": null}, {"id": "hidratante", "dia": "qua 02/12", "hora": "19h", "formato": "Post", "titulo": "O Grinch apresenta: hidratante", "produto": "Victoria's Secret Bare Vanilla", "imgs": ["img/hidratante-01-192185dc.jpg"], "legenda": "O Grinch é conhecido pelo pior mau humor do Natal. 🎄🙄 Mas ressecado? Jamais. 💅💚\n\nO segredo dele é o hidratante Victoria's Secret Bare Vanilla: textura cremosa, absorve rápido e deixa um cheirinho de baunilha que dura o dia todo. Até o Grinch amoleceu. 🍦\n\n👉 Marca aqui quem vai te dar esse presente de Natal. Fica a dica. 😉🎁\n\nOriginal e com nota fiscal, aqui na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #VictoriasSecret #BareVanilla #Natal #Ibitinga", "aviso": null}, {"id": "cameras", "dia": "qui 03/12", "hora": "19h", "formato": "Carrossel", "titulo": "As câmeras da Maccari pegaram o Noel", "produto": "A sacola da loja", "imgs": ["img/cameras-01-07d0d32a.jpg", "img/cameras-02-5984567f.jpg", "img/cameras-03-c4060a9e.jpg", "img/cameras-04-0a48b504.jpg", "img/cameras-05-f39359ac.jpg", "img/cameras-06-fbd1974a.jpg"], "legenda": "As câmeras da Maccari pegaram alguém na loja de madrugada. 🎥🎅\n\nBota preta, luva branca, gorro vermelho e uma sacola da Maccari saindo pela porta às 03:19. Não tem como negar: o Papai Noel fez as compras de Natal dele aqui. 🛍️\n\nE a partir de amanhã a gente começa a soltar os spoilers do que ele levou. Ativa o sininho pra não perder. 🔔\n\n👉 Marca aqui quem você acha que vai ganhar presente do Noel esse ano.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "testou", "dia": "sáb 05/12", "hora": "11h", "formato": "Carrossel", "titulo": "O Noel testou", "produto": "AirPods Pro 3, iPhone, Apple Watch SE 3 e JBL Boombox 3", "imgs": ["img/testou-01-1906b6b9.jpg", "img/testou-02-18f00b86.jpg", "img/testou-03-21b9f5e4.jpg", "img/testou-04-a67e56fb.jpg", "img/testou-05-523a6924.jpg", "img/testou-06-c5bc88b3.jpg"], "legenda": "Antes de entregar qualquer presente, o Papai Noel testa. É regra do Polo Norte. 🎅🔍\n\nEle passou pela Maccari e aprovou um por um:\n🎧 AirPods Pro 3: nem ouviu as renas\n📱 iPhone 18 Pro Max: a Mamãe Noel amou a selfie\n⌚ Apple Watch SE 3: 2 bilhões de passos numa noite\n🔊 JBL Boombox 3: os duendes não param de dançar\n\nQual desses você quer que ele deixe embaixo da tua árvore? Comenta. 👇\n\n👉 Marca aqui quem vai te dar um desses de Natal. É a dica mais clara que existe. 😉\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "iphone", "dia": "dom 06/12", "hora": "11h", "formato": "Post", "titulo": "O Grinch apresenta: iPhone", "produto": "iPhone 18 Pro Max", "imgs": ["img/iphone-01-151948b9.jpg"], "legenda": "O Grinch é famoso por odiar o Natal. 🎄🙄 As luzes, a música, a ceia, o amigo secreto... ele odeia tudo.\n\nMas até ele, se ganhasse um iPhone 18 Pro Max de presente, aceitaria na hora. 📱💚\nE aí, o Grinch é bobinho ou ele tá certo?\n\n👉 Marca aqui quem vai te dar esse presente de Natal. É a dica mais clara que você pode dar. 😉🎁\n\nO iPhone 18 Pro Max tem aqui na Maccari, original e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #iPhone18ProMax #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "amigo", "dia": "qui 10/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch tirou o Noel no amigo secreto", "produto": "Um presente por faixa de valor", "imgs": ["img/amigo-01-c47bf2b7.jpg", "img/amigo-02-91be082e.jpg", "img/amigo-03-33173985.jpg", "img/amigo-04-e1045c25.jpg", "img/amigo-05-b36b51c1.jpg", "img/amigo-06-4d76da13.jpg"], "legenda": "O Grinch tirou o Papai Noel no amigo secreto. 😬🎁\n\nLogo ele, que odeia o Natal, vai ter que dar presente pro dono do Natal. Pra ajudar, separamos uma opção pra cada bolso: do amigo secreto da firma até quem acabou de receber o 13º.\n\n1️⃣ Hidratante Victoria's Secret Bare Vanilla\n2️⃣ Caixa de som JBL Go 4\n3️⃣ AirPods Pro 3\n4️⃣ iPhone 18 Pro Max\n\nE aí, qual ele deve dar? Comenta o número. 👇\n\n👉 Marca aqui quem tirou você no amigo secreto. Fica a dica do que você quer ganhar. 😉\n\nOs quatro estão na Maccari, originais e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #AmigoSecreto #Natal #Ibitinga #PresenteDeNatal", "aviso": "As faixas de valor usam o preço que está no site hoje. Se a tabela de dezembro mudar, a gente ajusta antes de postar."}, {"id": "lista", "dia": "ter 15/12", "hora": "19h", "formato": "Carrossel", "titulo": "A lista do Noel", "produto": "iPhone, AirPods, Light Blue e JBL", "imgs": ["img/lista-01-c117aa22.jpg", "img/lista-02-be1f8d57.jpg", "img/lista-03-390e2014.jpg", "img/lista-04-f0562108.jpg", "img/lista-05-46c94b1f.jpg", "img/lista-06-f6f06016.jpg"], "legenda": "Chegaram as cartinhas de Ibitinga pro Papai Noel. 💌🎅\n\nEle deixou a gente espiar algumas (são cartinhas de brincadeira, mas a gente sabe que tem muita gente pensando igual 😂):\n📱 o Pedro quer um iPhone pra parar de usar o da mãe\n🎧 a Cláudia quer um fone com cancelamento de ruído porque o marido ronca\n🌸 a Juliana quer um perfume que faça a sogra perguntar qual é\n🔊 o Marcão só quer uma caixa de som mais alta que a do vizinho\n\nAgora é a tua vez: escreve a tua cartinha aqui nos comentários. O Noel lê todas. 👇\n\n👉 Marca aqui quem precisa ler a tua cartinha. 😉\n\nTudo que tem nessa lista, tem na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "time", "dia": "qui 17/12", "hora": "19h", "formato": "Carrossel", "titulo": "Time Noel ou Time Grinch?", "produto": "Dois produtos por foto, um de cada lado", "imgs": ["img/time-01-8f6d1b0e.jpg", "img/time-02-3edb0a9f.jpg", "img/time-03-6df32af5.jpg", "img/time-04-750365ba.jpg", "img/time-05-eb079aeb.jpg", "img/time-06-d6a8144c.jpg"], "legenda": "O Papai Noel e o Grinch fizeram as compras de Natal na Maccari. Só que cada um do seu jeito. 🎅💚\n\nO Noel foi de clássico: iPhone 18 Pro Max, AirPods Pro 3, Light Blue e uma JBL Go 4 que cabe no saco de presentes.\nO Grinch, que odeia o Natal, foi de Redmi 15C, headset pra NÃO ouvir música de Natal, Lattafa Asad Zanzibar e uma JBL Boombox 3 pra estragar a ceia do vizinho. 😂\n\nE você, é Time Noel ou Time Grinch? Comenta. 👇\n\n👉 Marca aqui o amigo que é Time Grinch e não admite.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #PapaiNoel #Natal #Ibitinga", "aviso": null}, {"id": "atrasado", "dia": "ter 22/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Noel está atrasado", "produto": "Pra quem deixou o presente pra última hora", "imgs": ["img/atrasado-01-944a4102.jpg", "img/atrasado-02-c03130b5.jpg", "img/atrasado-03-ce737330.jpg", "img/atrasado-04-8b0569b9.jpg", "img/atrasado-05-05827180.jpg"], "legenda": "Notícia urgente do Polo Norte: o Papai Noel está atrasado. 🚨🎅\n\nA rena pediu folga e são 2 bilhões de casas pra um Noel só. Do jeito que vai, o presente chega lá pra março.\n\nMas calma: na Maccari não tem atraso. Você escolhe, paga e já sai com o presente na mão. 🎁\n\n👉 Marca aqui quem sempre deixa o presente pra última hora. Esse post é pra você. 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "promessas", "dia": "seg 28/12", "hora": "19h", "formato": "Carrossel", "titulo": "As promessas de ano novo do Grinch", "produto": "Escova, headset, perfume e celular", "imgs": ["img/promessas-01-2b3cf89d.jpg", "img/promessas-02-b139f1e4.jpg", "img/promessas-03-1ccd644d.jpg", "img/promessas-04-46ac5d37.jpg", "img/promessas-05-0f5d8dfc.jpg", "img/promessas-06-58eff0c6.jpg"], "legenda": "O Grinch fez as promessas de ano novo dele. E, pela primeira vez, parece que ele vai cumprir. 📝💚\n\n1. Ficar lindo o ano inteiro (escova alisadora Xiaomi)\n2. Parar de ouvir música chata (headset Redragon H541)\n3. Cheirar bem até de mau humor (Lattafa Asad Zanzibar)\n4. Responder as mensagens da mãe (Redmi 15C)\n\nE a tua promessa pra 2027, qual é? Comenta. 👇\n\n👉 Marca aqui quem prometeu a mesma coisa no ano passado e não cumpriu. 😂\n\nO que depender de presente, a Maccari ajuda a cumprir. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #AnoNovo #Ibitinga #Promessas2027", "aviso": "Se a loja estiver fechada nessa semana, a chamada do último slide passa a mandar pro site."}];
 const CHAVE = 'maccari-natal-2026';
 let estado = {};
 try { estado = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { estado = {}; }
 const salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} };
 
 const main = document.getElementById('pecas');
+const CARROSSEIS = [];
+const PC = matchMedia('(min-width: 900px)').matches;
 PECAS.forEach((p, idx) => {
   const s = document.createElement('section');
   s.className = 'peca wrap';
   const varios = p.imgs.length > 1;
   s.innerHTML = `
+    <div class="cab">
     <div class="quando"><span class="n">${idx + 1}</span>${p.dia} · ${p.hora}</div>
     <h2></h2>
     <p class="meta">${p.formato}${varios ? ' · ' + p.imgs.length + ' fotos' : ''} · <span class="prod"></span></p>
+    </div>
+    <div class="midia">
     <div class="carrossel${varios ? ' varios' : ''}">
       <div class="trilho">${p.imgs.map((src, i) => `<figure><img src="${src}" alt="${p.titulo}, foto ${i + 1}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" draggable="false" width="900" height="1125"></figure>`).join('')}</div>
       ${varios ? `<span class="contador">1/${p.imgs.length}</span>
@@ -217,23 +266,29 @@ PECAS.forEach((p, idx) => {
       <button type="button" class="seta prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}
     </div>
     ${varios ? `<div class="pontos">${p.imgs.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div>` : ''}
-    ${varios && idx === 0 ? `<p class="dica">${matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Clica nas setas ou arrasta a foto pro lado' : 'Arrasta pro lado →'}</p>` : ''}
+    ${varios ? `<div class="miniaturas">${p.imgs.map((src, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Ver a foto ${i + 1}"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('')}</div>` : ''}
+    ${varios && idx === 0 ? '<p class="dica">Arrasta pro lado →</p>' : ''}
+    </div>
+    <div class="resto">
     ${p.aviso ? '<p class="aviso"></p>' : ''}
     <details><summary>Ver a legenda</summary><pre class="legenda"></pre></details>
     <div class="decide">
       <button type="button" class="sim" aria-pressed="false">Aprovado</button>
       <button type="button" class="ajuste" aria-pressed="false">Quero ajuste</button>
     </div>
-    <textarea class="obs" placeholder="O que você quer mudar nesse post?" hidden></textarea>`;
+    <textarea class="obs" placeholder="O que você quer mudar nesse post?" hidden></textarea>
+    </div>`;
   s.querySelector('h2').textContent = p.titulo;
   s.querySelector('.prod').textContent = p.produto;
   s.querySelector('.legenda').textContent = p.legenda;
   if (p.aviso) s.querySelector('.aviso').textContent = p.aviso;
+  if (PC) s.querySelector('details').open = true;  // no computador sobra espaço: a legenda já vem aberta
 
   if (varios) {
     const trilho = s.querySelector('.trilho');
     const cont = s.querySelector('.contador');
     const pts = s.querySelectorAll('.pontos button');
+    const mins = s.querySelectorAll('.miniaturas button');
     const figs = trilho.querySelectorAll('figure');
     const ant = s.querySelector('.seta.ant'), prox = s.querySelector('.seta.prox');
     const n = p.imgs.length;
@@ -246,6 +301,7 @@ PECAS.forEach((p, idx) => {
     };
     const marca = i => {
       pts[atual].classList.remove('on'); pts[i].classList.add('on');
+      mins[atual].classList.remove('on'); mins[i].classList.add('on');
       cont.textContent = `${i + 1}/${n}`; atual = i;
       ant.disabled = i === 0; prox.disabled = i === n - 1;
     };
@@ -259,6 +315,8 @@ PECAS.forEach((p, idx) => {
     ant.addEventListener('click', () => vai(atual - 1));
     prox.addEventListener('click', () => vai(atual + 1));
     pts.forEach((b, i) => b.addEventListener('click', () => vai(i)));
+    mins.forEach((b, i) => b.addEventListener('click', () => vai(i)));
+    CARROSSEIS.push({ s, vai, atual: () => atual });
     // arrastar com o mouse: o navegador do computador nao rola o carrossel com clique e arrasto
     let arrasto = null;
     trilho.addEventListener('pointerdown', e => {
@@ -304,6 +362,17 @@ PECAS.forEach((p, idx) => {
   obs.addEventListener('input', () => { estado[p.id] = { d: 'ajuste', obs: obs.value }; salva(); });
   pinta();
   main.appendChild(s);
+});
+
+// setas do teclado passam as fotos do post que está no meio da tela
+document.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || /TEXTAREA|INPUT/.test(document.activeElement?.tagName)) return;
+  const meio = innerHeight / 2;
+  let melhor = null, dist = Infinity;
+  CARROSSEIS.forEach(c => { const r = c.s.getBoundingClientRect(); const d = Math.abs((r.top + r.bottom) / 2 - meio); if (d < dist) { dist = d; melhor = c; } });
+  if (!melhor) return;
+  e.preventDefault();
+  melhor.vai(melhor.atual() + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
 const recado = document.getElementById('recado');
