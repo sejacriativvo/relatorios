@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Natal da Maccari: aprovação dos posts</title>
+<meta property="og:title" content="Natal da Maccari: os posts de dezembro">
+<meta property="og:description" content="11 posts prontos pra você aprovar. Arrasta, lê a legenda e marca.">
+<meta property="og:image" content="https://sejacriativvo.github.io/relatorios/maccari-store/natal-2026/img/capa.jpg">
+<meta property="og:url" content="https://sejacriativvo.github.io/relatorios/maccari-store/natal-2026/">
+<meta name="theme-color" content="#122E2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #122E2E;
+    --amarelo: #E6E540;
+    --teal: #74A8AE;
+    --texto: #122E2E;
+    --suave: #5B6B6B;
+    --linha: #E3E8E8;
+    --fundo: #FFFFFF;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 500 16px/1.5 Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 560px; margin: 0 auto; padding-inline: 18px; }
+
+  /* topo */
+  .topo { background: var(--tinta); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+  .topo .wrap { padding-block: 28px 34px; }
+  .topo svg { height: 30px; width: auto; display: block; }
+  .kicker { margin: 30px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.72); display: flex; align-items: center; gap: 8px; }
+  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amarelo); }
+  h1 { margin: 0; font-size: clamp(30px, 8.4vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
+  mark { background: var(--amarelo); color: var(--tinta); padding: 0 .14em; border-radius: 4px; }
+  .topo p { margin: 16px 0 0; color: rgba(255,255,255,.86); font-size: 16px; }
+  .passos { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+  .passos li { display: flex; gap: 12px; align-items: baseline; font-size: 15px; color: rgba(255,255,255,.9); }
+  .passos b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--tinta); font-size: 13px; display: inline-grid; place-items: center; transform: translateY(5px); }
+
+  /* peça */
+  .peca { padding-block: 34px 6px; border-bottom: 1px solid var(--linha); }
+  .quando { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+  .quando .n { background: var(--tinta); color: #fff; border-radius: 999px; padding: 3px 10px; letter-spacing: .02em; }
+  h2 { margin: 10px 0 4px; font-size: 23px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
+  .meta { margin: 0 0 16px; color: var(--suave); font-size: 14.5px; }
+
+  .carrossel { position: relative; margin-inline: -18px; }
+  .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 10px; padding-inline: 18px; scroll-padding-inline: 18px; overscroll-behavior-x: contain; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .trilho figure { margin: 0; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #EEF1F1; }
+  .carrossel.varios .trilho figure { flex-basis: 92%; }
+  .trilho img { width: 100%; height: 100%; object-fit: cover; }
+  .contador { position: absolute; top: 12px; right: 30px; background: rgba(18,46,46,.82); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .pontos { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+  .pontos i { width: 6px; height: 6px; border-radius: 50%; background: #C9D3D3; transition: background-color 200ms ease, transform 200ms var(--ease); }
+  .pontos i.on { background: var(--tinta); transform: scale(1.35); }
+  .dica { text-align: center; font-size: 13px; color: var(--suave); margin: 8px 0 0; }
+
+  .aviso { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--amarelo); background: var(--tinta); color: #fff; border-radius: 10px; font-size: 14.5px; }
+
+  details { margin-top: 16px; border: 1px solid var(--linha); border-radius: 12px; }
+  summary { cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; line-height: 1; font-weight: 600; transition: transform 200ms var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  .legenda { margin: 0; padding: 0 16px 16px; white-space: pre-wrap; font: inherit; font-size: 15px; line-height: 1.55; color: #253C3C; }
+
+  .decide { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .decide button {
+    font: inherit; font-weight: 700; font-size: 15.5px; min-height: 52px; border-radius: 12px; cursor: pointer;
+    border: 2px solid var(--tinta); background: #fff; color: var(--tinta);
+    transition: transform 140ms var(--ease), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .decide button:active { transform: scale(0.97); }
+  .decide .sim[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+  .decide .sim[aria-pressed="true"]::before { content: "✓ "; color: var(--amarelo); }
+  .decide .ajuste[aria-pressed="true"] { background: var(--amarelo); border-color: var(--amarelo); }
+  .obs { display: block; width: 100%; margin-top: 10px; min-height: 92px; padding: 12px 14px; border: 2px solid var(--tinta); border-radius: 12px; font: inherit; font-size: 16px; color: var(--texto); resize: vertical; }
+  .obs[hidden] { display: none; }
+  .obs:focus, textarea:focus { outline: 3px solid var(--amarelo); outline-offset: 1px; }
+
+  /* perguntas */
+  .perguntas { padding-block: 36px 20px; }
+  .perguntas h2 { font-size: 24px; }
+  .perguntas ol { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 15.5px; }
+  .perguntas ol li::marker { font-weight: 800; }
+  .perguntas textarea { display: block; width: 100%; margin-top: 18px; min-height: 130px; padding: 12px 14px; border: 2px solid var(--tinta); border-radius: 12px; font: inherit; font-size: 16px; color: var(--texto); resize: vertical; }
+  .rodape { padding-block: 18px 30px; color: var(--suave); font-size: 13px; text-align: center; }
+
+  /* barra de envio */
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%); border-top: 1px solid var(--linha); padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+  .barra .wrap { padding: 0; display: flex; align-items: center; gap: 14px; }
+  .progresso { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--suave); }
+  .progresso b { color: var(--tinta); font-size: 16px; }
+  .trilha { height: 5px; border-radius: 999px; background: var(--linha); margin-top: 6px; overflow: hidden; }
+  .trilha span { display: block; height: 100%; width: 0; background: var(--tinta); border-radius: inherit; transition: width 300ms var(--ease); }
+  .enviar { flex: none; font: inherit; font-weight: 800; font-size: 15px; border: 0; border-radius: 12px; padding: 14px 18px; background: #0F7B40; color: #fff; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: transform 140ms var(--ease); -webkit-tap-highlight-color: transparent; }
+  .enviar:active { transform: scale(0.97); }
+  .enviar svg { width: 19px; height: 19px; }
+
+  @media (min-width: 700px) {
+    .carrossel { margin-inline: 0; }
+    .trilho { padding-inline: 0; scroll-padding-inline: 0; }
+    .contador { right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 726.06 254.44" width="726.06" height="254.44">
+<title>Maccari Store, logo branca</title>
+<g id="simbolo">
+<g id="sacola" fill="#FFFFFF">
+<path d="M24.48 126.06L57.64 92.9A14.15 14.15 0 0 0 37.63 72.89L4.47 106.05A14.15 14.15 0 0 0 24.48 126.06Z"/>
+<path d="M24.57 170.91L100.81 94.66A14.39 14.39 0 0 0 80.46 74.31L4.22 150.55A14.39 14.39 0 0 0 24.57 170.91Z"/>
+<path d="M25.77 214.66L144.57 95.86A14.38 14.38 0 0 0 124.23 75.53L5.44 194.32A14.38 14.38 0 0 0 25.77 214.66Z"/>
+<path d="M47.67 237.8L167.75 117.72A14.07 14.07 0 0 0 147.85 97.83L27.78 217.9A14.07 14.07 0 0 0 47.67 237.8Z"/>
+<path d="M92.27 239.03L169.9 161.4A14.05 14.05 0 0 0 150.02 141.53L72.39 219.15A14.05 14.05 0 0 0 92.27 239.03Z"/>
+<path d="M137.56 238.98L170.53 206.01A14.1 14.1 0 0 0 150.6 186.07L117.62 219.04A14.1 14.1 0 0 0 137.56 238.98Z"/>
+</g>
+<g id="alca" fill="#FFFFFF">
+<path d="M40.89 107.84V56.16A49.05 56.16 0 0 1 138.99 56.16V107.84H128.91V56.16A38.97 46.08 0 0 0 50.97 56.16V107.84Z"/>
+<circle cx="45.93" cy="107.84" r="10.19"/>
+<circle cx="133.95" cy="107.84" r="10.19"/>
+</g>
+</g>
+<g id="maccari" fill="#FFFFFF">
+<path d="M308.22 122.07L308.22 156.83Q308.22 161.9 304.83 165.39Q301.39 168.91 296.25 168.91Q291.11 168.91 287.67 165.39Q284.28 161.9 284.28 156.83L284.28 120.36Q284.28 114.07 282.02 110.77Q280.23 108.15 274.89 108.15Q268.92 108.15 265.76 111.5Q262.51 114.95 262.51 120.36L262.51 156.83Q262.51 161.9 259.12 165.39Q255.68 168.91 250.54 168.91Q245.4 168.91 241.96 165.39Q238.57 161.9 238.57 156.83L238.57 120.36Q238.57 114.07 236.31 110.77Q234.52 108.15 229.18 108.15Q223.21 108.15 220.05 111.5Q216.8 114.95 216.8 120.36L216.8 156.83Q216.8 161.9 213.41 165.39Q209.97 168.91 204.83 168.91Q199.68 168.91 196.25 165.39Q192.86 161.9 192.86 156.83L192.86 100.76Q192.86 95.68 196.25 92.2Q199.68 88.67 204.83 88.67Q209.97 88.67 213.41 92.2Q214.62 93.44 215.39 95.81Q217.66 92.97 220.32 91.34Q226.88 87.31 234.89 87.31Q250.76 87.31 257.55 99.21Q260.29 95.38 264.01 92.66Q271.34 87.31 280.61 87.31Q296.18 87.31 302.47 97.31Q308.22 106.45 308.22 122.07ZM396.6 99.34L396.6 156.76Q396.6 161.82 393.27 165.3Q389.88 168.85 384.77 168.85Q379.67 168.85 376.34 165.36Q375.58 164.57 374.99 159.94Q372.49 165.52 369.4 167.03Q362.93 170.2 355.76 170.2Q345.42 170.2 336.99 164.78Q328.64 159.4 323.82 149.93Q319.07 140.57 319.07 128.79Q319.07 117.04 323.74 107.62Q328.48 98.07 336.78 92.68Q345.14 87.25 355.23 87.25Q362.42 87.25 368.74 89.92Q371.91 91.26 374.6 96.41Q375.29 91.83 376.27 90.8Q379.67 87.25 384.77 87.25Q389.84 87.25 393.24 90.69Q396.6 94.11 396.6 99.34ZM373.61 128.79Q373.61 120.41 369.23 114.95Q365.08 109.79 358.47 109.79Q351.98 109.79 347.84 114.95Q343.45 120.41 343.45 128.79Q343.45 137.18 347.77 142.57Q351.86 147.66 358.47 147.66Q365.09 147.66 369.24 142.55Q373.61 137.17 373.61 128.79ZM469.89 92.94A40.56 41.99 0 1 0 470.01 163.72A10.84 10.84 0 0 0 458.03 145.66A17.27 19.94 0 1 1 457.97 111.04A10.84 10.84 0 0 0 469.89 92.94ZM540.51 92.94A40.56 41.99 0 1 0 540.63 163.72A10.84 10.84 0 0 0 528.65 145.66A17.27 19.94 0 1 1 528.6 111.04A10.84 10.84 0 0 0 540.51 92.94ZM626.96 99.34L626.96 156.76Q626.96 161.82 623.63 165.3Q620.23 168.85 615.13 168.85Q610.03 168.85 606.69 165.36Q605.93 164.57 605.34 159.94Q602.85 165.52 599.76 167.03Q593.28 170.2 586.12 170.2Q575.77 170.2 567.34 164.78Q558.99 159.4 554.18 149.93Q549.42 140.57 549.42 128.79Q549.42 117.04 554.1 107.62Q558.84 98.07 567.13 92.68Q575.5 87.25 585.58 87.25Q592.77 87.25 599.1 89.92Q602.27 91.26 604.95 96.41Q605.65 91.83 606.63 90.8Q610.03 87.25 615.13 87.25Q620.2 87.25 623.59 90.69Q626.96 94.11 626.96 99.34ZM603.97 128.79Q603.97 120.41 599.58 114.95Q595.44 109.79 588.82 109.79Q582.34 109.79 578.19 114.95Q573.81 120.41 573.81 128.79Q573.81 137.18 578.13 142.57Q582.21 147.66 588.82 147.66Q595.45 147.66 599.6 142.55Q603.97 137.17 603.97 128.79ZM643.42 157.29V99.7A11.81 11.81 0 0 1 666.09 95.04A30.74 36.82 0 0 1 680.24 87.68A11.58 11.58 0 1 1 683.24 110.6A17.97 13.51 0 0 0 667.04 124.05V157.29A11.81 11.81 0 0 1 643.42 157.29ZM700.83 157.68V99.31A11.58 11.58 0 0 1 723.99 99.31V157.68A11.58 11.58 0 0 1 700.83 157.68Z"/>
+<circle cx="712.4" cy="68.27" r="13.65"/>
+</g>
+<path id="store" fill="#FFFFFF" d="M341 194.57Q342.92 194.57 344.38 195.01Q345.83 195.45 346.72 195.94Q347.6 196.43 347.78 196.59L345.51 200.52Q345.27 200.31 344.66 199.94Q344.04 199.58 343.22 199.28Q342.4 198.99 341.5 198.99Q340.29 198.99 339.54 199.43Q338.79 199.87 338.79 200.76Q338.79 201.37 339.19 201.84Q339.59 202.31 340.42 202.75Q341.25 203.19 342.52 203.69Q343.68 204.13 344.71 204.73Q345.73 205.33 346.52 206.15Q347.3 206.98 347.75 208.05Q348.2 209.13 348.2 210.5Q348.2 212.13 347.56 213.33Q346.91 214.53 345.8 215.31Q344.69 216.09 343.29 216.47Q341.88 216.85 340.37 216.85Q338.23 216.85 336.53 216.34Q334.84 215.83 333.8 215.25Q332.76 214.67 332.55 214.47L334.91 210.38Q335.09 210.53 335.63 210.85Q336.18 211.18 336.96 211.53Q337.75 211.88 338.64 212.13Q339.53 212.37 340.39 212.37Q341.85 212.37 342.57 211.8Q343.29 211.22 343.29 210.27Q343.29 209.56 342.84 209.01Q342.38 208.46 341.47 207.96Q340.56 207.46 339.18 206.91Q337.82 206.34 336.63 205.53Q335.44 204.72 334.7 203.5Q333.96 202.27 333.96 200.47Q333.96 198.65 334.94 197.33Q335.93 196.01 337.54 195.29Q339.15 194.57 341 194.57ZM371.92 199.31L367.47 199.31L367.47 195.04L380.61 195.04L380.61 199.31L376.16 199.31L376.16 216.54L371.92 216.54ZM400.03 205.65Q400.03 203.31 400.83 201.28Q401.62 199.25 403.04 197.74Q404.45 196.22 406.36 195.38Q408.27 194.53 410.49 194.53Q412.75 194.53 414.66 195.38Q416.56 196.22 417.98 197.74Q419.39 199.25 420.17 201.28Q420.95 203.31 420.95 205.65Q420.95 208.02 420.18 210.04Q419.42 212.07 418.02 213.59Q416.62 215.12 414.71 215.96Q412.8 216.81 410.49 216.81Q408.15 216.81 406.23 215.96Q404.31 215.12 402.92 213.59Q401.54 212.07 400.79 210.04Q400.03 208.02 400.03 205.65ZM404.84 205.65Q404.84 207.49 405.55 208.99Q406.27 210.48 407.55 211.36Q408.82 212.24 410.49 212.24Q412.18 212.24 413.46 211.36Q414.73 210.48 415.44 208.99Q416.15 207.49 416.15 205.65Q416.15 203.82 415.44 202.33Q414.73 200.84 413.46 199.96Q412.18 199.08 410.49 199.08Q408.82 199.08 407.55 199.96Q406.27 200.84 405.55 202.33Q404.84 203.82 404.84 205.65ZM441.97 195.1L450.57 195.1Q452.4 195.1 453.85 195.88Q455.29 196.67 456.12 198.14Q456.95 199.61 456.95 201.66Q456.95 203.69 456.24 204.98Q455.54 206.27 454.54 206.92Q453.55 207.56 452.71 207.69L457.83 216.6L452.46 216.6L447.9 208.06L446.75 208.06L446.75 216.6L441.97 216.6ZM446.75 204.69L448.86 204.69Q450.13 204.69 451.09 204.06Q452.05 203.43 452.05 201.81Q452.05 200.19 451.11 199.57Q450.16 198.95 448.89 198.95L446.75 198.95ZM478.26 194.83L489.44 194.83L489.44 199.1L482.22 199.1L482.22 203.49L489.37 203.49L489.37 207.62L482.22 207.62L482.22 212.07L489.44 212.07L489.44 216.33L478.26 216.33Z"/>
+<path id="etiqueta" fill="#FFFFFF" fill-rule="evenodd" d="M511.13 216.32L511.13 195.84A0.99 0.99 0 0 1 511.42 195.14L521.37 185.19A0.99 0.99 0 0 1 522.07 184.9L544.84 184.9A2.16 2.16 0 0 1 546.22 185.4L585.14 217.82A2.16 2.16 0 0 1 585.42 220.86L558.11 253.65A2.16 2.16 0 0 1 555.07 253.93L511.91 217.99A2.16 2.16 0 0 1 511.13 216.32ZM523.21 203.44A5.73 5.73 0 1 0 534.66 203.44A5.73 5.73 0 1 0 523.21 203.44Z"/>
+</svg>
+
+    <div class="kicker">Natal da Maccari · dezembro</div>
+    <h1>Os posts de dezembro, pra você <mark>aprovar.</mark></h1>
+    <p>O Grinch odeia o Natal, descobre a Maccari, fica vaidoso e disputa as compras com o Papai Noel, que também faz as dele aqui. São 11 posts prontos, na ordem em que vão sair.</p>
+    <ol class="passos">
+      <li><b>1</b><span>Arrasta cada post pro lado pra ver todas as fotos</span></li>
+      <li><b>2</b><span>Abre a legenda e marca <strong>Aprovado</strong> ou <strong>Quero ajuste</strong></span></li>
+      <li><b>3</b><span>No fim, o botão verde manda tudo pra gente no WhatsApp</span></li>
+    </ol>
+  </div>
+</header>
+
+<main id="pecas"></main>
+
+<section class="perguntas wrap">
+  <h2>Pra fechar o mês, precisamos de você</h2>
+  <ol><li>Topa um dia de gravação na loja no sábado 05/12, com alguém vestido de Grinch e de Papai Noel? Ele rende os vídeos do mês.</li><li>Manda a tabela de preços de dezembro, pra legenda e pras faixas do amigo secreto.</li><li>A loja abre de 24 a 31/12? Em que horário?</li><li>Qual é a regra de troca depois do Natal?</li><li>Os posts saem no @storemaccari ou no perfil temporário?</li></ol>
+  <textarea id="recado" placeholder="Responde aqui o que puder, ou deixa um recado pra gente."></textarea>
+</section>
+
+<p class="rodape wrap">Feito pela criativvo pra Maccari Store</p>
+
+<div class="barra">
+  <div class="wrap">
+    <div class="progresso"><b id="feitos">0</b> de 11 respondidos<div class="trilha"><span id="trilha"></span></div></div>
+    <button class="enviar" id="enviar" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Enviar
+    </button>
+  </div>
+</div>
+
+<script>
+const PECAS = [{"id": "diario", "dia": "ter 01/12", "hora": "19h", "formato": "Carrossel", "titulo": "Diário do Grinch", "produto": "Escova alisadora Xiaomi", "imgs": ["img/diario-01.jpg", "img/diario-02.jpg", "img/diario-03.jpg", "img/diario-04.jpg", "img/diario-05.jpg", "img/diario-06.jpg", "img/diario-07.jpg"], "legenda": "Achamos o diário do Grinch. 📓👀 E ele não estava num dia bom.\n\nO Grinch é famoso por odiar o Natal, mas o que pouca gente sabe é que ele odeia ainda mais o próprio pelo. Arrasta pra ver o desabafo dele até o fim.\n\nSpoiler: a solução é a escova alisadora Xiaomi sem fio. Alisa e modela em qualquer lugar, sem tomada. 💚\n\n👉 Marca aqui alguém que precisa ler esse diário (e da escova também). 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #Natal #Ibitinga #Xiaomi", "aviso": null}, {"id": "whatsapp", "dia": "qua 02/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch chamou a Maccari no WhatsApp", "produto": "Secador Prosper 6 em 1", "imgs": ["img/whatsapp-01.jpg", "img/whatsapp-02.jpg", "img/whatsapp-03.jpg", "img/whatsapp-04.jpg", "img/whatsapp-05.jpg", "img/whatsapp-06.jpg"], "legenda": "Ontem às 21:47 o WhatsApp da loja apitou. Era ele. 💚📱\n\nO Grinch, aquele que odeia o Natal, veio perguntar se a gente tinha alguma coisa pra \"pelo de vassoura\". A gente tinha: o secador e modelador Prosper 6 em 1, que seca, alisa, modela e ainda tira o frizz. 💨\n\nEle só pediu uma coisa: não contar pro Noel. Pois é. 🤫\n\n👉 Marca aqui aquele amigo que manda áudio de 5 minutos e some igual o Grinch.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849. A gente responde até o Grinch. 😉\n\n#MaccariStore #Grinch #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "hidratante", "dia": "qui 03/12", "hora": "19h", "formato": "Post", "titulo": "O Grinch apresenta: hidratante", "produto": "Victoria's Secret Bare Vanilla", "imgs": ["img/hidratante-01.jpg"], "legenda": "O Grinch é conhecido pelo pior mau humor do Natal. 🎄🙄 Mas ressecado? Jamais. 💅💚\n\nO segredo dele é o hidratante Victoria's Secret Bare Vanilla: textura cremosa, absorve rápido e deixa um cheirinho de baunilha que dura o dia todo. Até o Grinch amoleceu. 🍦\n\n👉 Marca aqui quem vai te dar esse presente de Natal. Fica a dica. 😉🎁\n\nOriginal e com nota fiscal, aqui na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #VictoriasSecret #BareVanilla #Natal #Ibitinga", "aviso": null}, {"id": "cameras", "dia": "sex 04/12", "hora": "19h", "formato": "Carrossel", "titulo": "As câmeras da Maccari pegaram o Noel", "produto": "A sacola da loja", "imgs": ["img/cameras-01.jpg", "img/cameras-02.jpg", "img/cameras-03.jpg", "img/cameras-04.jpg", "img/cameras-05.jpg", "img/cameras-06.jpg"], "legenda": "As câmeras da Maccari pegaram alguém na loja de madrugada. 🎥🎅\n\nBota preta, luva branca, gorro vermelho e uma sacola da Maccari saindo pela porta às 03:19. Não tem como negar: o Papai Noel fez as compras de Natal dele aqui. 🛍️\n\nE a partir de amanhã a gente começa a soltar os spoilers do que ele levou. Ativa o sininho pra não perder. 🔔\n\n👉 Marca aqui quem você acha que vai ganhar presente do Noel esse ano.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "iphone", "dia": "dom 06/12", "hora": "11h", "formato": "Post", "titulo": "O Grinch apresenta: iPhone", "produto": "iPhone 18 Pro Max", "imgs": ["img/iphone-01.jpg"], "legenda": "O Grinch é famoso por odiar o Natal. 🎄🙄 As luzes, a música, a ceia, o amigo secreto... ele odeia tudo.\n\nMas até ele, se ganhasse um iPhone 18 Pro Max de presente, aceitaria na hora. 📱💚\nE aí, o Grinch é bobinho ou ele tá certo?\n\n👉 Marca aqui quem vai te dar esse presente de Natal. É a dica mais clara que você pode dar. 😉🎁\n\nO iPhone 18 Pro Max tem aqui na Maccari, original e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Miguel Landim.\n\n#MaccariStore #iPhone18ProMax #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "testou", "dia": "ter 08/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Noel testou", "produto": "AirPods Pro 3, iPhone, Apple Watch SE 3 e JBL Boombox 3", "imgs": ["img/testou-01.jpg", "img/testou-02.jpg", "img/testou-03.jpg", "img/testou-04.jpg", "img/testou-05.jpg", "img/testou-06.jpg"], "legenda": "Antes de entregar qualquer presente, o Papai Noel testa. É regra do Polo Norte. 🎅🔍\n\nEle passou pela Maccari e aprovou um por um:\n🎧 AirPods Pro 3: nem ouviu as renas\n📱 iPhone 18 Pro Max: a Mamãe Noel amou a selfie\n⌚ Apple Watch SE 3: 2 bilhões de passos numa noite\n🔊 JBL Boombox 3: os duendes não param de dançar\n\nQual desses você quer que ele deixe embaixo da tua árvore? Comenta. 👇\n\n👉 Marca aqui quem vai te dar um desses de Natal. É a dica mais clara que existe. 😉\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "amigo", "dia": "qui 10/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Grinch tirou o Noel no amigo secreto", "produto": "Um presente por faixa de valor", "imgs": ["img/amigo-01.jpg", "img/amigo-02.jpg", "img/amigo-03.jpg", "img/amigo-04.jpg", "img/amigo-05.jpg", "img/amigo-06.jpg"], "legenda": "O Grinch tirou o Papai Noel no amigo secreto. 😬🎁\n\nLogo ele, que odeia o Natal, vai ter que dar presente pro dono do Natal. Pra ajudar, separamos uma opção pra cada bolso: do amigo secreto da firma até quem acabou de receber o 13º.\n\n1️⃣ Hidratante Victoria's Secret Bare Vanilla\n2️⃣ Caixa de som JBL Go 4\n3️⃣ AirPods Pro 3\n4️⃣ iPhone 18 Pro Max\n\nE aí, qual ele deve dar? Comenta o número. 👇\n\n👉 Marca aqui quem tirou você no amigo secreto. Fica a dica do que você quer ganhar. 😉\n\nOs quatro estão na Maccari, originais e com nota fiscal. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #AmigoSecreto #Natal #Ibitinga #PresenteDeNatal", "aviso": "As faixas de valor usam o preço que está no site hoje. Se a tabela de dezembro mudar, a gente ajusta antes de postar."}, {"id": "lista", "dia": "ter 15/12", "hora": "19h", "formato": "Carrossel", "titulo": "A lista do Noel", "produto": "iPhone, AirPods, Light Blue e JBL", "imgs": ["img/lista-01.jpg", "img/lista-02.jpg", "img/lista-03.jpg", "img/lista-04.jpg", "img/lista-05.jpg", "img/lista-06.jpg"], "legenda": "Chegaram as cartinhas de Ibitinga pro Papai Noel. 💌🎅\n\nEle deixou a gente espiar algumas (são cartinhas de brincadeira, mas a gente sabe que tem muita gente pensando igual 😂):\n📱 o Pedro quer um iPhone pra parar de usar o da mãe\n🎧 a Cláudia quer um fone com cancelamento de ruído porque o marido ronca\n🌸 a Juliana quer um perfume que faça a sogra perguntar qual é\n🔊 o Marcão só quer uma caixa de som mais alta que a do vizinho\n\nAgora é a tua vez: escreve a tua cartinha aqui nos comentários. O Noel lê todas. 👇\n\n👉 Marca aqui quem precisa ler a tua cartinha. 😉\n\nTudo que tem nessa lista, tem na Maccari. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "time", "dia": "qui 17/12", "hora": "19h", "formato": "Carrossel", "titulo": "Time Noel ou Time Grinch?", "produto": "Dois produtos por foto, um de cada lado", "imgs": ["img/time-01.jpg", "img/time-02.jpg", "img/time-03.jpg", "img/time-04.jpg", "img/time-05.jpg", "img/time-06.jpg"], "legenda": "O Papai Noel e o Grinch fizeram as compras de Natal na Maccari. Só que cada um do seu jeito. 🎅💚\n\nO Noel foi de clássico: iPhone 18 Pro Max, AirPods Pro 3, Light Blue e uma JBL Go 4 que cabe no saco de presentes.\nO Grinch, que odeia o Natal, foi de Redmi 15C, headset pra NÃO ouvir música de Natal, Lattafa Asad Zanzibar e uma JBL Boombox 3 pra estragar a ceia do vizinho. 😂\n\nE você, é Time Noel ou Time Grinch? Comenta. 👇\n\n👉 Marca aqui o amigo que é Time Grinch e não admite.\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #PapaiNoel #Natal #Ibitinga", "aviso": null}, {"id": "atrasado", "dia": "ter 22/12", "hora": "19h", "formato": "Carrossel", "titulo": "O Noel está atrasado", "produto": "Pra quem deixou o presente pra última hora", "imgs": ["img/atrasado-01.jpg", "img/atrasado-02.jpg", "img/atrasado-03.jpg", "img/atrasado-04.jpg", "img/atrasado-05.jpg"], "legenda": "Notícia urgente do Polo Norte: o Papai Noel está atrasado. 🚨🎅\n\nA rena pediu folga e são 2 bilhões de casas pra um Noel só. Do jeito que vai, o presente chega lá pra março.\n\nMas calma: na Maccari não tem atraso. Você escolhe, paga e já sai com o presente na mão. 🎁\n\n👉 Marca aqui quem sempre deixa o presente pra última hora. Esse post é pra você. 😅\n\nChama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #PapaiNoel #Natal #Ibitinga #PresenteDeNatal", "aviso": null}, {"id": "promessas", "dia": "seg 28/12", "hora": "19h", "formato": "Carrossel", "titulo": "As promessas de ano novo do Grinch", "produto": "Escova, headset, perfume e celular", "imgs": ["img/promessas-01.jpg", "img/promessas-02.jpg", "img/promessas-03.jpg", "img/promessas-04.jpg", "img/promessas-05.jpg", "img/promessas-06.jpg"], "legenda": "O Grinch fez as promessas de ano novo dele. E, pela primeira vez, parece que ele vai cumprir. 📝💚\n\n1. Ficar lindo o ano inteiro (escova alisadora Xiaomi)\n2. Parar de ouvir música chata (headset Redragon H541)\n3. Cheirar bem até de mau humor (Lattafa Asad Zanzibar)\n4. Responder as mensagens da mãe (Redmi 15C)\n\nE a tua promessa pra 2027, qual é? Comenta. 👇\n\n👉 Marca aqui quem prometeu a mesma coisa no ano passado e não cumpriu. 😂\n\nO que depender de presente, a Maccari ajuda a cumprir. Chama no WhatsApp (16) 99712-3537 ou passa na loja, na Rua Miguel Landim, 849.\n\n#MaccariStore #Grinch #AnoNovo #Ibitinga #Promessas2027", "aviso": "Se a loja estiver fechada nessa semana, a chamada do último slide passa a mandar pro site."}];
+const CHAVE = 'maccari-natal-2026';
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { estado = {}; }
+const salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} };
+
+const main = document.getElementById('pecas');
+PECAS.forEach((p, idx) => {
+  const s = document.createElement('section');
+  s.className = 'peca wrap';
+  const varios = p.imgs.length > 1;
+  s.innerHTML = `
+    <div class="quando"><span class="n">${idx + 1}</span>${p.dia} · ${p.hora}</div>
+    <h2></h2>
+    <p class="meta">${p.formato}${varios ? ' · ' + p.imgs.length + ' fotos' : ''} · <span class="prod"></span></p>
+    <div class="carrossel${varios ? ' varios' : ''}">
+      <div class="trilho">${p.imgs.map((src, i) => `<figure><img src="${src}" alt="${p.titulo}, foto ${i + 1}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" width="900" height="1125"></figure>`).join('')}</div>
+      ${varios ? `<span class="contador">1/${p.imgs.length}</span>` : ''}
+    </div>
+    ${varios ? `<div class="pontos">${p.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
+    ${varios && idx === 0 ? '<p class="dica">Arrasta pro lado →</p>' : ''}
+    ${p.aviso ? '<p class="aviso"></p>' : ''}
+    <details><summary>Ver a legenda</summary><pre class="legenda"></pre></details>
+    <div class="decide">
+      <button type="button" class="sim" aria-pressed="false">Aprovado</button>
+      <button type="button" class="ajuste" aria-pressed="false">Quero ajuste</button>
+    </div>
+    <textarea class="obs" placeholder="O que você quer mudar nesse post?" hidden></textarea>`;
+  s.querySelector('h2').textContent = p.titulo;
+  s.querySelector('.prod').textContent = p.produto;
+  s.querySelector('.legenda').textContent = p.legenda;
+  if (p.aviso) s.querySelector('.aviso').textContent = p.aviso;
+
+  if (varios) {
+    const trilho = s.querySelector('.trilho');
+    const cont = s.querySelector('.contador');
+    const pts = s.querySelectorAll('.pontos i');
+    let atual = 0;
+    trilho.addEventListener('scroll', () => {
+      const w = trilho.querySelector('figure').getBoundingClientRect().width + 10;
+      const i = Math.max(0, Math.min(p.imgs.length - 1, Math.round(trilho.scrollLeft / w)));
+      if (i === atual) return;
+      pts[atual].classList.remove('on'); pts[i].classList.add('on');
+      cont.textContent = `${i + 1}/${p.imgs.length}`; atual = i;
+    }, { passive: true });
+  }
+
+  const sim = s.querySelector('.sim'), aj = s.querySelector('.ajuste'), obs = s.querySelector('.obs');
+  const pinta = () => {
+    const e = estado[p.id] || {};
+    sim.setAttribute('aria-pressed', e.d === 'sim');
+    aj.setAttribute('aria-pressed', e.d === 'ajuste');
+    obs.hidden = e.d !== 'ajuste';
+    obs.value = e.obs || '';
+  };
+  sim.addEventListener('click', () => {
+    estado[p.id] = estado[p.id]?.d === 'sim' ? {} : { d: 'sim' };
+    salva(); pinta(); conta();
+  });
+  aj.addEventListener('click', () => {
+    const ja = estado[p.id]?.d === 'ajuste';
+    estado[p.id] = ja ? {} : { d: 'ajuste', obs: estado[p.id]?.obs || '' };
+    salva(); pinta(); conta();
+    if (!ja) obs.focus({ preventScroll: true });
+  });
+  obs.addEventListener('input', () => { estado[p.id] = { d: 'ajuste', obs: obs.value }; salva(); });
+  pinta();
+  main.appendChild(s);
+});
+
+const recado = document.getElementById('recado');
+recado.value = estado._recado || '';
+recado.addEventListener('input', () => { estado._recado = recado.value; salva(); });
+
+function conta() {
+  const n = PECAS.filter(p => estado[p.id]?.d).length;
+  document.getElementById('feitos').textContent = n;
+  document.getElementById('trilha').style.width = (n / PECAS.length * 100) + '%';
+}
+conta();
+
+document.getElementById('enviar').addEventListener('click', () => {
+  const linhas = PECAS.map((p, i) => {
+    const e = estado[p.id] || {};
+    const base = `${i + 1}. ${p.dia}, ${p.titulo}`;
+    if (e.d === 'sim') return `✅ ${base}`;
+    if (e.d === 'ajuste') return `✏️ ${base}${e.obs && e.obs.trim() ? ': ' + e.obs.trim() : ''}`;
+    return `⏳ ${base} (sem resposta)`;
+  });
+  let msg = `*Posts de Natal da Maccari*\n\n${linhas.join('\n')}`;
+  if (recado.value.trim()) msg += `\n\n*Respostas e recados*\n${recado.value.trim()}`;
+  window.location.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
