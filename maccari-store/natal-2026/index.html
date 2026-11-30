@@ -64,9 +64,20 @@
   .carrossel.varios .trilho figure { flex-basis: 92%; }
   .trilho img { width: 100%; height: 100%; object-fit: cover; }
   .contador { position: absolute; top: 12px; right: 30px; background: rgba(18,46,46,.82); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; font-variant-numeric: tabular-nums; }
-  .pontos { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-  .pontos i { width: 6px; height: 6px; border-radius: 50%; background: #C9D3D3; transition: background-color 200ms ease, transform 200ms var(--ease); }
-  .pontos i.on { background: var(--tinta); transform: scale(1.35); }
+  .trilho img { -webkit-user-drag: none; user-select: none; }
+  .trilho.arrastando { scroll-snap-type: none; cursor: grabbing; }
+  @media (hover: hover) and (pointer: fine) { .trilho { cursor: grab; } }
+  /* setas: no computador nao tem dedo pra arrastar (30/11, o Matheus nao conseguia passar as fotos) */
+  .seta { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--tinta); box-shadow: 0 2px 12px rgba(0,0,0,.28); display: grid; place-items: center; cursor: pointer; z-index: 2; transition: opacity 160ms ease, transform 140ms var(--ease); -webkit-tap-highlight-color: transparent; }
+  .seta:active { transform: scale(0.92); }
+  .seta[disabled] { opacity: 0; pointer-events: none; }
+  .seta svg { width: 20px; height: 20px; }
+  .seta.ant { left: 28px; } .seta.prox { right: 28px; }
+  @media (hover: none) { .seta { display: none; } }
+  .pontos { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+  .pontos button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+  .pontos button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #C9D3D3; transition: background-color 200ms ease, transform 200ms var(--ease); }
+  .pontos button.on::before { background: var(--tinta); transform: scale(1.35); }
   .dica { text-align: center; font-size: 13px; color: var(--suave); margin: 8px 0 0; }
 
   .aviso { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--tinta); background: var(--marca); color: var(--tinta); border-radius: 10px; font-size: 14.5px; }
@@ -116,6 +127,7 @@
     .carrossel { margin-inline: 0; }
     .trilho { padding-inline: 0; scroll-padding-inline: 0; }
     .contador { right: 12px; }
+    .seta.ant { left: 10px; } .seta.prox { right: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -199,11 +211,13 @@ PECAS.forEach((p, idx) => {
     <h2></h2>
     <p class="meta">${p.formato}${varios ? ' · ' + p.imgs.length + ' fotos' : ''} · <span class="prod"></span></p>
     <div class="carrossel${varios ? ' varios' : ''}">
-      <div class="trilho">${p.imgs.map((src, i) => `<figure><img src="${src}" alt="${p.titulo}, foto ${i + 1}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" width="900" height="1125"></figure>`).join('')}</div>
-      ${varios ? `<span class="contador">1/${p.imgs.length}</span>` : ''}
+      <div class="trilho">${p.imgs.map((src, i) => `<figure><img src="${src}" alt="${p.titulo}, foto ${i + 1}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" draggable="false" width="900" height="1125"></figure>`).join('')}</div>
+      ${varios ? `<span class="contador">1/${p.imgs.length}</span>
+      <button type="button" class="seta ant" aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="seta prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}
     </div>
-    ${varios ? `<div class="pontos">${p.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
-    ${varios && idx === 0 ? '<p class="dica">Arrasta pro lado →</p>' : ''}
+    ${varios ? `<div class="pontos">${p.imgs.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div>` : ''}
+    ${varios && idx === 0 ? `<p class="dica">${matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Clica nas setas ou arrasta a foto pro lado' : 'Arrasta pro lado →'}</p>` : ''}
     ${p.aviso ? '<p class="aviso"></p>' : ''}
     <details><summary>Ver a legenda</summary><pre class="legenda"></pre></details>
     <div class="decide">
@@ -219,15 +233,54 @@ PECAS.forEach((p, idx) => {
   if (varios) {
     const trilho = s.querySelector('.trilho');
     const cont = s.querySelector('.contador');
-    const pts = s.querySelectorAll('.pontos i');
+    const pts = s.querySelectorAll('.pontos button');
+    const figs = trilho.querySelectorAll('figure');
+    const ant = s.querySelector('.seta.ant'), prox = s.querySelector('.seta.prox');
+    const n = p.imgs.length;
     let atual = 0;
-    trilho.addEventListener('scroll', () => {
-      const w = trilho.querySelector('figure').getBoundingClientRect().width + 10;
-      const i = Math.max(0, Math.min(p.imgs.length - 1, Math.round(trilho.scrollLeft / w)));
-      if (i === atual) return;
+    const posDe = i => figs[i].offsetLeft - figs[0].offsetLeft;
+    const indice = () => {
+      let melhor = 0;
+      figs.forEach((f, i) => { if (Math.abs(posDe(i) - trilho.scrollLeft) < Math.abs(posDe(melhor) - trilho.scrollLeft)) melhor = i; });
+      return melhor;
+    };
+    const marca = i => {
       pts[atual].classList.remove('on'); pts[i].classList.add('on');
-      cont.textContent = `${i + 1}/${p.imgs.length}`; atual = i;
-    }, { passive: true });
+      cont.textContent = `${i + 1}/${n}`; atual = i;
+      ant.disabled = i === 0; prox.disabled = i === n - 1;
+    };
+    const vai = i => {
+      i = Math.max(0, Math.min(n - 1, i));
+      const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      trilho.scrollTo({ left: posDe(i), behavior: reduz ? 'auto' : 'smooth' });
+      marca(i);
+    };
+    trilho.addEventListener('scroll', () => { if (!arrasto) { const i = indice(); if (i !== atual) marca(i); } }, { passive: true });
+    ant.addEventListener('click', () => vai(atual - 1));
+    prox.addEventListener('click', () => vai(atual + 1));
+    pts.forEach((b, i) => b.addEventListener('click', () => vai(i)));
+    // arrastar com o mouse: o navegador do computador nao rola o carrossel com clique e arrasto
+    let arrasto = null;
+    trilho.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      arrasto = { x: e.clientX, left: trilho.scrollLeft, de: atual, moveu: false };
+      trilho.setPointerCapture(e.pointerId);
+    });
+    trilho.addEventListener('pointermove', e => {
+      if (!arrasto) return;
+      const dx = e.clientX - arrasto.x;
+      if (!arrasto.moveu && Math.abs(dx) > 4) { arrasto.moveu = true; trilho.classList.add('arrastando'); }
+      if (arrasto.moveu) trilho.scrollLeft = arrasto.left - dx;
+    });
+    const solta = e => {
+      if (!arrasto) return;
+      const dx = e.clientX - arrasto.x, de = arrasto.de;
+      arrasto = null;
+      trilho.classList.remove('arrastando');
+      vai(dx < -40 ? de + 1 : dx > 40 ? de - 1 : de);
+    };
+    trilho.addEventListener('pointerup', solta);
+    trilho.addEventListener('pointercancel', solta);
   }
 
   const sim = s.querySelector('.sim'), aj = s.querySelector('.ajuste'), obs = s.querySelector('.obs');
